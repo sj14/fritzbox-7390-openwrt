@@ -266,7 +266,6 @@ Without a console, the kernel's RAM log, the reboot status and the LEDs show how
 
 ## Open items
 
-- [ ] Test the README's "Installing" in a row, from a box with AVM's firmware: each part was tested on its own, but not DHCP from the box on the setup network and on `192.168.1.1`, nor the steps in LuCI
 - [ ] `/etc/init.d/fpga` at a start with `fpga.bit` already in the overlay
 - [ ] Data rate between two LAN sockets, which needs a second wired device
 - [ ] Buttons (WLAN, DECT) through `gpio-keys`

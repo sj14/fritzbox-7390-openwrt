@@ -33,8 +33,6 @@ This is an unofficial hobby project. It is not affiliated with AVM or the OpenWr
 
 ## Installing
 
-> **Not tested end to end yet.** Flashing, the first start and installing AVM's files were tested on this box, but one by one, not in a row from a box with AVM's firmware, and with an image built locally rather than one from a release. Not tried yet: getting an address from the box by DHCP in steps 5 and 7, and the settings in LuCI (steps 7 to 9), which work as on any OpenWrt device.
-
 The image contains none of AVM's files, which may not be passed on: the box takes them from AVM's public firmware download itself, in step 6.
 
 You need a Linux machine with Python 3 and Wi-Fi, connected by cable to one of the box's LAN sockets or to the same switch. The box's bootloader EVA writes the image. It answers at `192.168.178.1` for a few seconds after each power-on, and it is never written itself, so it stays available for a rescue. Your AVM settings in flash (`tffs`) stay untouched as well.
