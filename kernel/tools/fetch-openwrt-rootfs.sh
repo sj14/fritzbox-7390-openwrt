@@ -8,10 +8,10 @@
 # with their versions to <output directory>/packages.manifest.
 set -euo pipefail
 
-OPENWRT_VERSION=25.12.6
+OPENWRT_VERSION=25.12.7
 IMAGEBUILDER_NAME=openwrt-imagebuilder-$OPENWRT_VERSION-ath79-generic.Linux-x86_64
 IMAGEBUILDER_URL=https://downloads.openwrt.org/releases/$OPENWRT_VERSION/targets/ath79/generic/$IMAGEBUILDER_NAME.tar.zst
-IMAGEBUILDER_SHA256=6f40746139c833336e67b03d5bdb0501d3a80fb789bf7e5b7a9b9984b83a5e23
+IMAGEBUILDER_SHA256=98eeee1451e08f3427b836b34beafde96acdef6551aa0afddd304becccfc365f
 # The profile doesn't matter, only the root directory of its image is used.
 PROFILE=tplink_tl-wdr4300-v1
 # wifi-scripts and iw are listed on their own, because they come otherwise with

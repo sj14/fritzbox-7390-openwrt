@@ -42,7 +42,7 @@ Everything builds inside `nix-shell` in `kernel/`; `shell.nix` brings all tools.
 nix-build shell.nix -A inputDerivation -o build/shell-inputs
 ```
 
-1. Build the OpenWrt files: `nix-shell --run "tools/fetch-openwrt-rootfs.sh build/openwrt"`. It downloads the ImageBuilder of OpenWrt 25.12.6 for `ath79/generic`, whose packages are built for the same CPU (`mips_24kc`, big endian), checks its SHA256, builds an image with LuCI and without kernel modules, and prints its root directory as `OPENWRT_ROOTFS`. The kernel stays this one, with everything built in. The release and the package list are set at the top of the script. The packages come from the release's package feeds, so a later run can pick up newer versions outside OpenWrt's base feed, such as LuCI; the script writes them and their versions to `build/openwrt/packages.manifest`.
+1. Build the OpenWrt files: `nix-shell --run "tools/fetch-openwrt-rootfs.sh build/openwrt"`. It downloads the ImageBuilder of OpenWrt 25.12.7 for `ath79/generic`, whose packages are built for the same CPU (`mips_24kc`, big endian), checks its SHA256, builds an image with LuCI and without kernel modules, and prints its root directory as `OPENWRT_ROOTFS`. The kernel stays this one, with everything built in. The release and the package list are set at the top of the script. The packages come from the release's package feeds, so a later run can pick up newer versions outside OpenWrt's base feed, such as LuCI; the script writes them and their versions to `build/openwrt/packages.manifest`.
 2. Build a test image: `OPENWRT_ROOTFS=<printed directory> SSH_PUBLIC_KEY=<public key> nix-shell --run ./build.sh`. The result is `build/fritzbox-7390.eva`, with OpenWrt in its initramfs, to load into RAM.
 
 `openwrt/uci-defaults-test` sets up a test image as an access point in the home network on its first start: the LAN at `192.168.0.250` without a DHCP server of its own, both radios with WPA2/WPA3 (`sae-mixed`). The passwords of its Wi-Fi networks and of root are random, in `build/wifi-password` and `build/root-password`, and `SSH_PUBLIC_KEY` names a key for SSH. It leaves a box alone that it set up before, because OpenWrt runs it again after each sysupgrade.
@@ -62,7 +62,7 @@ The image of the releases, the one of the README's "Installing". For each publis
 
    ```bash
    RELEASE_IMAGE=1 \
-     OPENWRT_ROOTFS=build/openwrt/openwrt-imagebuilder-25.12.6-ath79-generic.Linux-x86_64/build_dir/target-mips_24kc_musl/root-ath79 \
+     OPENWRT_ROOTFS=build/openwrt/openwrt-imagebuilder-25.12.7-ath79-generic.Linux-x86_64/build_dir/target-mips_24kc_musl/root-ath79 \
      nix-shell --run ./build.sh
    ```
 
