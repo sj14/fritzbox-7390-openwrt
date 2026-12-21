@@ -28,7 +28,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32
 
       # The Nix store of an earlier run, so that only the first run, and one after
       # a change of kernel/*.nix, compiles the cross compiler. kernel/shell.nix
