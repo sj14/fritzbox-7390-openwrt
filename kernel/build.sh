@@ -6,8 +6,8 @@
 # "nix-shell". BUILD_DIR selects where the kernel is unpacked.
 set -euo pipefail
 
-KERNEL_VERSION=6.18.62
-KERNEL_SHA256=490a7aedf1b355c565d3a6c05333ccccb5da82064eca46b590448a7099d7d651
+KERNEL_VERSION=6.18.70
+KERNEL_SHA256=92226180b2aebb92a50e71842f84d94d032ac5bbca38adbb9fd975ddeba4c31c
 LOAD_ADDRESS=0x80010000
 
 SOURCE_DIR=$(cd "$(dirname "$0")" && pwd)
